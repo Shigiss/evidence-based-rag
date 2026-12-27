@@ -136,8 +136,8 @@ class PolicySearch:
         if best != eligible[0] or tied or scores[best] <= 0:
             return Result("inconclusive ranking", None, ranking)
         passage = self.passages[best]
-        if re.search(r"\bhow long\b", query, re.I) and not re.search(
-            r"\b\d+ (?:days?|years?)\b", passage.text, re.I
+        if re.search(r"\bhow\s+long\b", query, re.I) and not re.search(
+            r"\b\d+\s+(?:days?|years?)\b", passage.text, re.I
         ):
             return Result("missing duration", None, ranking)
         if re.search(r"\bwho\b", query, re.I) and not re.search(

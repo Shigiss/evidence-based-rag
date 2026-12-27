@@ -6,6 +6,8 @@
 
 The website is a separate simulation with precomputed similarities. This repository computes its own rankings locally.
 
+![Flow · Rank policy text, check coverage, quote or request review](media/flow.svg)
+
 ## Run locally
 
 From the repository root with Python 3.11 or newer, run the following commands. The default path uses only the standard library and runs offline.
@@ -33,6 +35,10 @@ Ask about repair photos, then add a jurisdiction absent from the source. BM25 ig
 | How long do we keep photos? | RET-01 · 1.960 | Request review because delivery and repair policies both match |
 
 The [regression test](tests/test_evidence.py) checks that the first two rankings agree and that the second response withholds the duration.
+
+**A line break changed the answer.** Splitting “how long” across lines used to bypass the duration check. The check now tolerates whitespace both in the question and between a number and its unit. The quoted passage still preserves the original line breaks. Run both cases with `python -m unittest discover -s tests -k wrapped -v`.
+
+See [XFiction Agent Lab](https://github.com/Shigiss/xfiction-agent-lab) for a related example where a policy citation accompanies each rental decision.
 
 ## How an answer earns its citation
 
@@ -69,3 +75,5 @@ MiniLM encodes the passages once on CPU and ranks them by cosine similarity to t
 ## Boundaries
 
 The output is an extractive answer. There is no generative language model or live policy service. Term coverage cannot resolve negation, effective dates or regional precedence, and unfamiliar paraphrases can trigger unnecessary reviews. The full scan favors inspectability on a tiny corpus. Accuracy on real policies remains unmeasured.
+
+[Share image](media/social-preview.png) · [XFiction Agent Lab](https://shigiss.github.io/xfiction-agent-lab/) · [Sigitas Pečiukaitis](https://github.com/Shigiss)

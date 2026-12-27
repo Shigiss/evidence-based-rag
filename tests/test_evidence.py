@@ -64,6 +64,20 @@ class EvidenceTests(unittest.TestCase):
                 self.assertEqual(result.reason, reason)
                 self.assertIsNone(result.evidence)
 
+    def test_wrapped_question_cannot_bypass_duration_check(self):
+        docs = [Passage("RET-09", "Keep repair photos until the ticket closes.", "excerpt#L1")]
+        for space in (" ", "  ", "\n", "\t"):
+            with self.subTest(space=space):
+                result = PolicySearch(docs).ask(f"How{space}long do we keep repair photos?")
+                self.assertEqual(result.reason, "missing duration")
+                self.assertIsNone(result.evidence)
+
+    def test_wrapped_duration_keeps_verbatim_source(self):
+        source = Passage("RET-09", "Keep repair photos for 30\ndays.", "excerpt#L1")
+        result = PolicySearch([source]).ask("How long do we keep repair photos?")
+        self.assertEqual(result.evidence, source)
+        self.assertIn("30\ndays", result.render())
+
     def test_ranker_disagreement_tie_and_zero(self):
         for scores in ([0.2, 0.9], [0.9, 0.9], [0.0, -0.5]):
             with self.subTest(scores=scores):
