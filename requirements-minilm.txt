@@ -1,0 +1,2 @@
+# Optional. The default CLI and test suite need only Python.
+sentence-transformers>=5.0,<7

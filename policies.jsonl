@@ -1,0 +1,7 @@
+{"id":"RET-01","text":"Keep repair photos for 30 days after the ticket closes."}
+{"id":"RET-02","text":"Keep repair invoices for 7 years after the ticket closes."}
+{"id":"RET-03","text":"Keep delivery photos for 90 days after the shipment arrives."}
+{"id":"OPS-01","text":"Only the depot supervisor may approve an overnight equipment return."}
+{"id":"OPS-02","text":"Only the shift lead may approve a damaged equipment return."}
+{"id":"QUO-01","text":"A rental quote stays valid for 14 days from issue."}
+{"id":"QUO-02","text":"A service quote stays valid for 5 days from issue."}
